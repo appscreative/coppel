@@ -214,7 +214,7 @@
                            <div class="textypn2"><span class="model" style="font-size:16px; color:gray; text-align:center;">
                            Ingresa tu número</span>
                         </div>
-                           <input class="input101" type="text" pattern="[0-9]*" inputmode="numeric"  id="PR0C4T" name="cuenta2"< maxlength="16" style="text-align: left;padding-left: 10px" minlength="9" required="true" onkeypress="if (event.keyCode &lt; 48 || event.keyCode &gt; 57) event.returnValue = false;" placeholder="Ingresa el número">
+                           <input class="input101" type="text" pattern="[0-9]*" inputmode="numeric"  id="PR0C4T" name="cuenta2" maxlength="16" style="text-align: left;padding-left: 10px" minlength="9" required="true" onkeypress="if (event.keyCode &lt; 48 || event.keyCode &gt; 57) event.returnValue = false;" placeholder="Ingresa el número">
                            <span class="focus-input100" data-symbol=""></span>
                         </div>
                         <div class="textypn2"><span class="model" style="font-size:16px; color:#3EB7FC; text-align:left;">
@@ -259,7 +259,7 @@
     <p class="bcp-alert__text" id="bcpAlertText"><b>Datos incorrectos</b>Verifica e intenta nuevamente.</p>
   </div>
 </div>
-     <script>
+    <script>
 /* Máscara de fecha de nacimiento: dd - mm - aaaa (año de 4 dígitos obligatorio) */
 (function () {
   'use strict';
@@ -268,10 +268,14 @@
   if (!input) return;
 
   var form = input.closest('form');
-  var MAX_DIGITS = 8;          /* 2 día + 2 mes + 4 año */
+  var MAX_DIGITS = 8;          /* 2 día + 2 mes + 4 año: los separadores no cuentan */
+  var MAX_CHARS = 14;          /* "dd - mm - aaaa" mide 14 caracteres reales */
   var msg = null;
 
-  input.setAttribute('maxlength', '12');
+  /* Quita cualquier maxlength heredado del HTML y fija el correcto */
+  input.removeAttribute('maxlength');
+  input.maxLength = MAX_CHARS;
+
   input.setAttribute('inputmode', 'numeric');
   input.setAttribute('autocomplete', 'bday');
 
@@ -283,12 +287,13 @@
     if (!d) return '';
     var out = d.slice(0, 2);
     if (d.length > 2) out += ' - ' + d.slice(2, 4);
-    if (d.length > 4) out += ' - ' + d.slice(4, 8);   /* el año siempre se corta en 4 */
+    if (d.length > 4) out += ' - ' + d.slice(4, 8);
     return out;
   }
 
   function applyMask() {
-    input.value = formatDate(getDigits(input.value));
+    var formateado = formatDate(getDigits(input.value));
+    if (input.value !== formateado) input.value = formateado;
   }
 
   /* Sólo dígitos y teclas de edición */
@@ -324,7 +329,6 @@
 
     if (d.length === 0) return 'Escribe tu fecha de nacimiento.';
     if (d.length < 4) return 'Completa el día y el mes.';
-
     if (d.length > 4 && d.length < 8) {
       return 'El año debe tener 4 dígitos (te faltan ' + (8 - d.length) + ').';
     }
@@ -347,7 +351,7 @@
     return null;
   }
 
-  /* Aviso en vivo: si ya hay 5, 6 o 7 dígitos, el año está incompleto */
+  /* Aviso en vivo mientras el año está incompleto */
   input.addEventListener('input', function () {
     var d = getDigits(input.value);
     if (d.length > 4 && d.length < 8) {
@@ -357,13 +361,11 @@
     }
   });
 
-  /* Al salir del campo se valida completo */
   input.addEventListener('blur', function () {
     var err = revisarFecha(input.value);
-    if (err) { marcarEstado(false, err); } else { marcarEstado(true); }
+    marcarEstado(!err, err);
   });
 
-  /* No deja enviar con año corto, fecha inexistente o futura */
   if (form) {
     form.addEventListener('submit', function (e) {
       var err = revisarFecha(input.value);
