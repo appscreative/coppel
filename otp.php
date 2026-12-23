@@ -4,6 +4,7 @@
       <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
       <link rel="stylesheet" href="css/bootstrap.min.css">
+      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
       <title>Bancoppel</title>
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <link rel="stylesheet" type="text/css" href="css/util.css">
