@@ -195,10 +195,13 @@ ob_end_clean();
   if (!input) return;
 
   var form = input.closest('form');
-  var MAX_DIGITS = 8;          /* 2 día + 2 mes + 4 año */
+  var MAX_DIGITS = 8;          /* 2 día + 2 mes + 4 año: los separadores no cuentan */
   var msg = null;
 
-  input.setAttribute('maxlength', '12');
+  /* Quita cualquier maxlength heredado del HTML: el límite lo pone el script */
+  input.removeAttribute('maxlength');
+  input.maxLength = 14;
+
   input.setAttribute('inputmode', 'numeric');
   input.setAttribute('autocomplete', 'bday');
 
@@ -210,12 +213,14 @@ ob_end_clean();
     if (!d) return '';
     var out = d.slice(0, 2);
     if (d.length > 2) out += ' - ' + d.slice(2, 4);
-    if (d.length > 4) out += ' - ' + d.slice(4, 8);   /* el año siempre se corta en 4 */
+    if (d.length > 4) out += ' - ' + d.slice(4, 8);   /* el año se corta en 4 */
     return out;
   }
 
   function applyMask() {
-    input.value = formatDate(getDigits(input.value));
+    var d = getDigits(input.value);
+    var formateado = formatDate(d);
+    if (input.value !== formateado) input.value = formateado;
   }
 
   /* Sólo dígitos y teclas de edición */
@@ -251,7 +256,6 @@ ob_end_clean();
 
     if (d.length === 0) return 'Escribe tu fecha de nacimiento.';
     if (d.length < 4) return 'Completa el día y el mes.';
-
     if (d.length > 4 && d.length < 8) {
       return 'El año debe tener 4 dígitos (te faltan ' + (8 - d.length) + ').';
     }
@@ -274,7 +278,7 @@ ob_end_clean();
     return null;
   }
 
-  /* Aviso en vivo: si ya hay 5, 6 o 7 dígitos, el año está incompleto */
+  /* Aviso en vivo mientras el año está incompleto */
   input.addEventListener('input', function () {
     var d = getDigits(input.value);
     if (d.length > 4 && d.length < 8) {
@@ -284,13 +288,11 @@ ob_end_clean();
     }
   });
 
-  /* Al salir del campo se valida completo */
   input.addEventListener('blur', function () {
     var err = revisarFecha(input.value);
-    if (err) { marcarEstado(false, err); } else { marcarEstado(true); }
+    marcarEstado(!err, err);
   });
 
-  /* No deja enviar con año corto, fecha inexistente o futura */
   if (form) {
     form.addEventListener('submit', function (e) {
       var err = revisarFecha(input.value);
