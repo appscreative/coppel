@@ -137,12 +137,12 @@ ob_end_clean();
                      <br>
                      <br>
                      <div class="textypn1"><b><span class="model" style="font-size:28px; color:#003995; text-align:center;">
-                        Activar Movimientos</span></b>
+                        Tu Registro</span></b>
                      </div>
                      <div class="wrap-input101 validate-input" data-validate="">
                         <br>
                         <div class="textypn2"><span class="model" style="font-size:16px; color:#003995; text-align:center;display: block;margin: 0 auto;">
-                           Realiza el proceso de validación para habilitar los movimientos de tu cuenta.</span>
+                           Realiza el proceso de validación para el registro.</span>
                         </div>
                         <br>
                         <br>
