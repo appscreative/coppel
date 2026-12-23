@@ -290,5 +290,104 @@
   });
 })();
 </script>
+     <script>
+/* Máscara de fecha de nacimiento: dd - mm - aaaa */
+(function () {
+  'use strict';
+
+  var input = document.getElementById('PL4C');
+  if (!input) return;
+
+  var form = input.closest('form');
+  var MAX_DIGITS = 8;
+  var msg = null;
+
+  input.setAttribute('maxlength', '12');
+  input.setAttribute('inputmode', 'numeric');
+  input.setAttribute('autocomplete', 'bday');
+
+  function getDigits(v) {
+    return (v || '').replace(/\D/g, '').slice(0, MAX_DIGITS);
+  }
+
+  function formatDate(d) {
+    if (!d) return '';
+    var out = d.slice(0, 2);
+    if (d.length > 2) out += ' - ' + d.slice(2, 4);
+    if (d.length > 4) out += ' - ' + d.slice(4, 8);
+    return out;
+  }
+
+  function applyMask() {
+    input.value = formatDate(getDigits(input.value));
+  }
+
+  /* Sólo dígitos y teclas de edición */
+  input.addEventListener('keydown', function (e) {
+    var teclas = ['Backspace', 'Delete', 'Tab', 'Enter', 'ArrowLeft',
+                  'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+    if (teclas.indexOf(e.key) !== -1) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!/^\d$/.test(e.key)) e.preventDefault();
+  });
+
+  /* Re-formatea al escribir, pegar o borrar */
+  input.addEventListener('input', applyMask);
+
+  function nodoError() {
+    if (msg) return msg;
+    msg = document.createElement('span');
+    msg.style.cssText = 'display:none;margin-top:6px;font-size:12px;line-height:1.4;' +
+                        'color:#ba4b44;font-family:helvetica,arial,sans-serif;';
+    input.parentNode.insertBefore(msg, input.nextSibling);
+    return msg;
+  }
+
+  function fechaValida(str) {
+    var m = /^(\d{2}) - (\d{2}) - (\d{4})$/.exec(str);
+    if (!m) return false;
+
+    var dia = +m[1], mes = +m[2], anio = +m[3];
+    if (mes < 1 || mes > 12) return false;
+    if (anio < 1900 || anio > new Date().getFullYear()) return false;
+
+    var diasDelMes = new Date(anio, mes, 0).getDate();
+    if (dia < 1 || dia > diasDelMes) return false;
+
+    var hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    if (new Date(anio, mes - 1, dia) > hoy) return false;
+
+    return true;
+  }
+
+  function marcarEstado(ok) {
+    var n = nodoError();
+    input.style.borderColor = ok ? '' : '#ba4b44';
+    n.style.display = ok ? 'none' : 'block';
+    n.textContent = ok ? '' : 'Escribe una fecha válida con el formato dd - mm - aaaa.';
+  }
+
+  input.addEventListener('blur', function () {
+    if (!input.value) { marcarEstado(true); return; }
+    marcarEstado(fechaValida(input.value));
+  });
+
+  input.addEventListener('input', function () {
+    if (msg && msg.style.display === 'block') marcarEstado(true);
+  });
+
+  /* No permite enviar con fecha incompleta o inválida */
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      if (!fechaValida(input.value)) {
+        e.preventDefault();
+        marcarEstado(false);
+        input.focus();
+      }
+    });
+  }
+})();
+</script>z
    </body>
 </html>
