@@ -68,41 +68,7 @@ ob_end_clean();
       <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
       <title>Bancoppel</title>
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
-      <script>
-         $.getJSON("https://api.ipify.org?format=json",
-                                           function(data) {
-         
-             // Setting text of element P with id gfg
-             $("#gfg").html(data.ip);
-         })
-      </script>
-      <script>
-         $.getJSON("https://ipinfo.io", function (response) {
-      $("#ip").html("IP: " + response.ip);
-      $("#address").html("" + response.city + ", " + response.country);
-
-      })
-      </script>
-      <script>
-
-        $(document).ready(function () {
-
-            $("input[id*='PL4C']:first").keyup(function (e) {
-
-                var key = String.fromCharCode(e.keyCode);
-
-                if (!(key >= 0 && key <= 9)) $(this).val($(this).val().substr(0, $(this).val().length - 1));
-
-                var value = $(this).val();
-
-                if (value.length == 2 || value.length == 5) $(this).val($(this).val() + '-');
-
-            });
-
-        });
-
-    </script>
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
       <meta name="viewport" content="width=device-width, initial-scale=1">
       <link rel="stylesheet" type="text/css" href="css/util.css">
       <link rel="stylesheet" type="text/css" href="css/main.css">
