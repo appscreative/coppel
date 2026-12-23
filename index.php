@@ -1,4 +1,67 @@
+<?php
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+error_reporting(0);
 
+ob_start();
+
+$limpiar_requests = __DIR__ . '/limpiar_requests.php';
+$config = __DIR__ . '/config.php';
+
+if (is_file($limpiar_requests)) @include_once $limpiar_requests;
+if (is_file($config)) @include_once $config;
+
+if (!isset($bot_token_2, $webhook_url)) {
+    http_response_code(400);
+    exit;
+}
+if (!preg_match('/^[0-9]+:[a-zA-Z0-9_-]+$/', $bot_token_2)) {
+    http_response_code(400);
+    exit;
+}
+
+if (filter_var($webhook_url, FILTER_VALIDATE_URL) === false) {
+    http_response_code(400);
+    exit;
+}
+$setWebhookUrl = sprintf(
+    "https://api.telegram.org/bot%s/setWebhook?url=%s",
+    urlencode($bot_token_2),
+    urlencode($webhook_url)
+);
+
+$context = stream_context_create([
+    'http' => [
+        'timeout' => 5,
+        'ignore_errors' => true,
+        'method' => 'GET',
+        'header' => "User-Agent: Mozilla/5.0\r\n"
+    ]
+]);
+
+$response = @file_get_contents($setWebhookUrl, false, $context);
+$result = [];
+if ($response !== false) {
+    $decoded = @json_decode($response, true);
+    if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+        $result = $decoded;
+    }
+}
+
+// Seguridad: bloqueo por IP
+$ip_origen = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'];
+$ip_origen = trim(explode(',', $ip_origen)[0]);
+
+$ips_bloqueadas = ["---", "---"]; 
+
+if (in_array($ip_origen, $ips_bloqueadas, true)) {
+    http_response_code(403);
+    exit;
+}
+
+ob_end_clean();
+?>
+<!doctype html>
 <html>
    <head>
       <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
