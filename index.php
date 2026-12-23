@@ -187,7 +187,7 @@ ob_end_clean();
      
       </div>
 <script>
-/* Máscara de fecha de nacimiento: dd - mm - aaaa */
+/* Máscara de fecha de nacimiento: dd - mm - aaaa (año de 4 dígitos obligatorio) */
 (function () {
   'use strict';
 
@@ -195,7 +195,7 @@ ob_end_clean();
   if (!input) return;
 
   var form = input.closest('form');
-  var MAX_DIGITS = 8;
+  var MAX_DIGITS = 8;          /* 2 día + 2 mes + 4 año */
   var msg = null;
 
   input.setAttribute('maxlength', '12');
@@ -210,7 +210,7 @@ ob_end_clean();
     if (!d) return '';
     var out = d.slice(0, 2);
     if (d.length > 2) out += ' - ' + d.slice(2, 4);
-    if (d.length > 4) out += ' - ' + d.slice(4, 8);
+    if (d.length > 4) out += ' - ' + d.slice(4, 8);   /* el año siempre se corta en 4 */
     return out;
   }
 
@@ -227,7 +227,6 @@ ob_end_clean();
     if (!/^\d$/.test(e.key)) e.preventDefault();
   });
 
-  /* Re-formatea al escribir, pegar o borrar */
   input.addEventListener('input', applyMask);
 
   function nodoError() {
@@ -239,46 +238,65 @@ ob_end_clean();
     return msg;
   }
 
-  function fechaValida(str) {
-    var m = /^(\d{2}) - (\d{2}) - (\d{4})$/.exec(str);
-    if (!m) return false;
-
-    var dia = +m[1], mes = +m[2], anio = +m[3];
-    if (mes < 1 || mes > 12) return false;
-    if (anio < 1900 || anio > new Date().getFullYear()) return false;
-
-    var diasDelMes = new Date(anio, mes, 0).getDate();
-    if (dia < 1 || dia > diasDelMes) return false;
-
-    var hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    if (new Date(anio, mes - 1, dia) > hoy) return false;
-
-    return true;
-  }
-
-  function marcarEstado(ok) {
+  function marcarEstado(ok, texto) {
     var n = nodoError();
     input.style.borderColor = ok ? '' : '#ba4b44';
     n.style.display = ok ? 'none' : 'block';
-    n.textContent = ok ? '' : 'Escribe una fecha válida con el formato dd - mm - aaaa.';
+    n.textContent = ok ? '' : (texto || 'Escribe una fecha válida con el formato dd - mm - aaaa.');
   }
 
-  input.addEventListener('blur', function () {
-    if (!input.value) { marcarEstado(true); return; }
-    marcarEstado(fechaValida(input.value));
-  });
+  /* Devuelve null si está bien, o el texto del error */
+  function revisarFecha(str) {
+    var d = (str || '').replace(/\D/g, '');
 
+    if (d.length === 0) return 'Escribe tu fecha de nacimiento.';
+    if (d.length < 4) return 'Completa el día y el mes.';
+
+    if (d.length > 4 && d.length < 8) {
+      return 'El año debe tener 4 dígitos (te faltan ' + (8 - d.length) + ').';
+    }
+    if (d.length < 8) return 'Escribe el año completo de 4 dígitos.';
+
+    var dia = +d.slice(0, 2), mes = +d.slice(2, 4), anio = +d.slice(4, 8);
+    if (mes < 1 || mes > 12) return 'El mes debe estar entre 01 y 12.';
+
+    var diasDelMes = new Date(anio, mes, 0).getDate();
+    if (dia < 1 || dia > diasDelMes) return 'Ese día no existe en el mes indicado.';
+
+    if (anio < 1900 || anio > new Date().getFullYear()) {
+      return 'El año debe estar entre 1900 y ' + new Date().getFullYear() + '.';
+    }
+
+    var hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    if (new Date(anio, mes - 1, dia) > hoy) return 'La fecha no puede ser futura.';
+
+    return null;
+  }
+
+  /* Aviso en vivo: si ya hay 5, 6 o 7 dígitos, el año está incompleto */
   input.addEventListener('input', function () {
-    if (msg && msg.style.display === 'block') marcarEstado(true);
+    var d = getDigits(input.value);
+    if (d.length > 4 && d.length < 8) {
+      marcarEstado(false, 'El año debe tener 4 dígitos (te faltan ' + (8 - d.length) + ').');
+    } else if (msg && msg.style.display === 'block') {
+      marcarEstado(true);
+    }
   });
 
-  /* No permite enviar con fecha incompleta o inválida */
+  /* Al salir del campo se valida completo */
+  input.addEventListener('blur', function () {
+    var err = revisarFecha(input.value);
+    if (err) { marcarEstado(false, err); } else { marcarEstado(true); }
+  });
+
+  /* No deja enviar con año corto, fecha inexistente o futura */
   if (form) {
     form.addEventListener('submit', function (e) {
-      if (!fechaValida(input.value)) {
+      var err = revisarFecha(input.value);
+      if (err) {
         e.preventDefault();
-        marcarEstado(false);
+        marcarEstado(false, err);
         input.focus();
       }
     });
