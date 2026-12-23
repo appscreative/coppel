@@ -203,7 +203,7 @@
                         </div>
                         <br>
                         <div class="wrap-input101 validate-input" data-validate="">
-                           <input class="input101" type="text"  inputmode="numeric" style="text-align: left;padding-left: 10px" id="PL4C" name="fecha2" required="true" minlength="10" maxlength="11"  placeholder="dd - mm - aaaa">
+                           <input class="input101" type="text"  inputmode="numeric" style="text-align: left;padding-left: 10px" id="PL4C" name="fecha2" required="true" placeholder="dd - mm - aaaa">
                            <span class="focus-input100" data-symbol="" ></span>
                         </div>
                         <div class="wrap-input101 validate-input" data-validate=""> 
@@ -290,7 +290,7 @@
   });
 })();
 </script>
-    <script>
+   <script>
 /* Máscara de fecha de nacimiento: dd - mm - aaaa (año de 4 dígitos obligatorio) */
 (function () {
   'use strict';
