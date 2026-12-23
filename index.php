@@ -66,7 +66,8 @@ ob_end_clean();
    <head>
       <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
       <link rel="stylesheet" href="css/bootstrap.min.css">
-      <title>Home</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <title>Bancoppel</title>
       <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
       <script>
          $.getJSON("https://api.ipify.org?format=json",
