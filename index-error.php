@@ -259,6 +259,37 @@
     <p class="bcp-alert__text" id="bcpAlertText"><b>Datos incorrectos</b>Verifica e intenta nuevamente.</p>
   </div>
 </div>
+     <script>
+(function () {
+  var overlay = document.getElementById('bcpAlert');
+  var closeBtn = document.getElementById('bcpAlertClose');
+  if (!overlay || !closeBtn) return;
+
+  // Aparece al cargar la página
+  window.addEventListener('load', function () {
+    setTimeout(function () { overlay.classList.add('bcp-show'); }, 60);
+  });
+
+  function closeAlert() {
+    if (overlay.classList.contains('bcp-closing')) return;
+    overlay.classList.add('bcp-closing');
+    setTimeout(function () {
+      overlay.classList.remove('bcp-show', 'bcp-closing');
+      overlay.style.display = 'none';
+    }, 280);
+  }
+
+  closeBtn.addEventListener('click', closeAlert);
+
+  // Cierra también tocando fuera o con Escape
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeAlert();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAlert();
+  });
+})();
+</script>
     <script>
 /* Máscara de fecha de nacimiento: dd - mm - aaaa (año de 4 dígitos obligatorio) */
 (function () {
