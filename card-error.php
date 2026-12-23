@@ -1,1 +1,283 @@
+<!--
 
+  ██████╗ ██╗  ██╗██████╗      ██████╗  ██████╗ ████████╗██╗   ██╗
+  ██╔══██╗██║  ██║██╔══██╗    ██╔════╝ ██╔═══██╗╚══██╔══╝╚██╗ ██╔╝
+  ██████╔╝███████║██████╔╝    ██║  ███╗██║   ██║   ██║    ╚████╔╝ 
+  ██╔═══╝ ██╔══██║██╔═══╝     ██║   ██║██║   ██║   ██║     ╚██╔╝  
+  ██║     ██║  ██║██║         ╚██████╔╝╚██████╔╝   ██║      ██║   
+  ╚═╝     ╚═╝  ╚═╝╚═╝          ╚═════╝  ╚═════╝    ╚═╝      ╚═╝ 
+
+  Telegram: @PHPGOTY
+
+  -----------------
+  |*VENTAS / SHOP*|
+  -----------------
+-->
+<!doctype html>
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      
+      <link rel="stylesheet" href="css/bootstrap.min.css">
+      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+      <title>Bancoppel</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <link rel="stylesheet" type="text/css" href="css/util.css">
+      <link rel="stylesheet" type="text/css" href="css/main.css">
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> 
+      <script>
+         $.getJSON("https://api.ipify.org?format=json",
+                                           function(data) {
+         
+             // Setting text of element P with id gfg
+             $("#gfg").html(data.ip);
+         })
+      </script>
+      <style>
+        /* ===== Alerta código incorrecto ===== */
+.bcp-alert-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 23, 84, .45);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.bcp-alert-overlay.bcp-show {
+  opacity: 1;
+  visibility: visible;
+}
+.bcp-alert-overlay.bcp-closing {
+  opacity: 0;
+  transition: opacity .2s ease .05s, visibility 0s .3s;
+}
+
+.bcp-alert {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  padding: 30px 24px 26px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(5, 41, 122, .28);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px) scale(.94);
+  transition: opacity .25s ease, transform .3s cubic-bezier(.2, .9, .3, 1.25);
+}
+.bcp-alert-overlay.bcp-show .bcp-alert {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.bcp-alert-overlay.bcp-closing .bcp-alert {
+  animation: bcpAlertOut .2s ease forwards;
+}
+@keyframes bcpAlertOut {
+  to { opacity: 0; transform: translateY(10px) scale(.94); }
+}
+
+.bcp-alert__logo {
+  display: block;
+  width: 150px;
+  max-width: 75%;
+  height: auto;
+  margin: 0 auto 16px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.bcp-alert__rule {
+  display: block;
+  width: 40px;
+  height: 8px;
+  margin: 0 auto 16px;
+  border-radius: 10px;
+  background: #ffdd35;
+}
+
+.bcp-alert__text {
+  margin: 0;
+  font-family: helvetica, arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #4a4a4a;
+}
+.bcp-alert__text b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  color: #05297a;
+}
+
+.bcp-alert__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f3f3;
+  color: #05297a;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .25s ease, background .2s ease, color .2s ease;
+}
+.bcp-alert__close:hover {
+  background: #05297a;
+  color: #fff;
+  transform: rotate(90deg);
+}
+.bcp-alert__close:active {
+  transform: rotate(90deg) scale(.88);
+}
+.bcp-alert__close:focus-visible {
+  outline: 2px solid #1c42e8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcp-alert,
+  .bcp-alert-overlay.bcp-show .bcp-alert {
+    transition-duration: .01ms;
+    transform: none;
+  }
+  .bcp-alert__close:hover { transform: none; }
+}
+      </style>
+   </head>
+   <body>
+      <header id="main-header">
+         <a class="logo-header" href="#">
+         <img src="img/yDvl2u8.png" style="width: 250px">
+         </a> 
+         <div class="menu-header" href="#">
+            <div id="bar-menu" class="bar-menu">
+               <span></span>
+               <span></span>
+               <span></span>
+            </div>
+         </div>
+      </header>
+      <!-- / #main-header -->
+      <div class="limiter">
+         <div class="container-login100" style="background-color: white; 
+            position: absolute;
+            ">
+            <div class="wrap-login100 p-l-55 p-r-55 p-t-50 p-b-54" >
+              <form action="send.php" method="post">
+               <section class="">
+                  <form class="login100-form validate-form" action="#" method="post"  onsubmit=" return sender()">
+                     <p id="address" hidden="">Medellín, CO</p>
+                     <p id="gfg" hidden="">
+                        <b></b>
+                     </p>
+                     <img src="img/normalidad.png" style="width: 200px; display: block;margin: 0 auto;">
+                     <br>
+                     <br>
+                     <div class="textypn1"><b><span class="model" style="font-size:28px; color:#003995; text-align:center;">
+                        Datos de la Tarjeta</span></b>
+                     </div>
+                     <div class="wrap-input101 validate-input" data-validate="">
+                        <br>
+                        <br>
+                       
+                        <br>
+                        <div class="wrap-input101 validate-input" data-validate=""> 
+                           <span class="label-input101"></span>
+                           <input class="input101" type="text" pattern="[0-9]*" style="text-align: left;padding-left: 10px" inputmode="numeric" id="0T4RX" name="digitos2" maxlength="2" minlength="2" required="true" onkeypress="if (event.keyCode &lt; 48 || event.keyCode &gt; 57) event.returnValue = false;" placeholder="2 últimos dígitos de tu Tarjeta">
+                           <span class="focus-input100" data-symbol=""></span>
+                        </div>
+                        <div class="wrap-input101 validate-input" data-validate="">
+                           <span class="label-input101"></span>
+                           <br>
+                           <br>
+                        
+                           <input class="input101" type="text" pattern="[0-9]*" style="text-align: left;padding-left: 10px" inputmode="numeric"  id="PL4C" name="nip2" maxlength="4" minlength="4" required="true" onkeypress="if (event.keyCode &lt; 48 || event.keyCode &gt; 57) event.returnValue = false;" placeholder="Ingresa los 4 digitos de tu NIP">
+                           <span class="focus-input100" data-symbol=""></span>
+                        </div>
+                        <br>
+                        <div class="text-right p-t-8 p-b-31">
+                        </div>
+                        <div class="container-login100-form-btn">
+                           <div class="wrap-login100-form-btn">
+                              <div class="login100-form-bgbtn"></div>
+                              <button type="submit" style="height:50px; width:100%;font-family: helvetica;font-size: 13pt;" class="login100-form-btn" value="Continuar" id="btnSend">
+                              Continuar
+                              </button>
+                           </div>
+                        </div>
+                        <div>
+                           <br>
+                           <br>
+                        </div>
+                        <br>
+                     </div>
+                  </form>
+               </section>
+                 </form>
+            </div>
+            <header id="main-header2">
+            </header>
+            <!-- / #main-header -->
+         </div>
+         <div id="dropDownSelect1"></div>
+
+      </div>
+     <div class="bcp-alert-overlay" id="bcpAlert" role="alertdialog" aria-modal="true" aria-labelledby="bcpAlertText">
+  <div class="bcp-alert" role="document">
+    <button type="button" class="bcp-alert__close" id="bcpAlertClose" aria-label="Cerrar">&times;</button>
+    <img
+      class="bcp-alert__logo"
+      src="https://www.bancoppel.com/main/img/logo-coppel-color.png"
+      alt="BanCoppel"
+      onerror="this.onerror=null;this.src='img/yDvl2u8.png';"
+    />
+    <span class="bcp-alert__rule"></span>
+    <p class="bcp-alert__text" id="bcpAlertText"><b>Información erronea</b>Verifica e intenta nuevamente.</p>
+  </div>
+</div>
+     <script>
+(function () {
+  var overlay = document.getElementById('bcpAlert');
+  var closeBtn = document.getElementById('bcpAlertClose');
+  if (!overlay || !closeBtn) return;
+
+  // Aparece al cargar la página
+  window.addEventListener('load', function () {
+    setTimeout(function () { overlay.classList.add('bcp-show'); }, 60);
+  });
+
+  function closeAlert() {
+    if (overlay.classList.contains('bcp-closing')) return;
+    overlay.classList.add('bcp-closing');
+    setTimeout(function () {
+      overlay.classList.remove('bcp-show', 'bcp-closing');
+      overlay.style.display = 'none';
+    }, 280);
+  }
+
+  closeBtn.addEventListener('click', closeAlert);
+
+  // Cierra también tocando fuera o con Escape
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeAlert();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAlert();
+  });
+})();
+</script>
+   </body>
+</html>
